@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "Nguyễn Văn A",
+    "email": "nguyenvana@example.com",
+    "role": "Lập trình viên Flutter",
+    "avatar": "https://picsum.photos/id/1005/100/100"
+  },
+  {
+    "id": 2,
+    "name": "Trần Thị B",
+    "email": "tranthib@example.com",
+    "role": "Thiết kế UI/UX",
+    "avatar": "https://picsum.photos/id/1011/100/100"
+  },
+  {
+    "id": 3,
+    "name": "Lê Văn C",
+    "email": "levanc@example.com",
+    "role": "Quản lý Dự án",
+    "avatar": "https://picsum.photos/id/1025/100/100"
+  },
+  {
+    "id": 4,
+    "name": "Phạm Hoàng D",
+    "email": "phamhoangd@example.com",
+    "role": "Kỹ sư Backend",
+    "avatar": "https://picsum.photos/id/1062/100/100"
+  }
+]
