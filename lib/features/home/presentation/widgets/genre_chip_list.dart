@@ -5,6 +5,8 @@ import '../../../../core/theme/app_theme.dart';
 import '../../data/mock_movies.dart';
 import '../providers/home_providers.dart';
 
+import '../movie_list_screen.dart';
+
 class GenreChipList extends ConsumerWidget {
   const GenreChipList({super.key});
 
@@ -28,6 +30,14 @@ class GenreChipList extends ConsumerWidget {
             child: InkWell(
               onTap: () {
                 ref.read(selectedGenreProvider.notifier).state = genre;
+              },
+              onLongPress: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => MovieListScreen(initialGenre: genre),
+                  ),
+                );
               },
               borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
               child: AnimatedContainer(

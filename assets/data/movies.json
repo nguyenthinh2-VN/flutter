@@ -1,0 +1,415 @@
+[
+  {
+    "id": 1,
+    "title": "The Odyssey",
+    "genre": "Viễn Tưởng",
+    "durationMinutes": 173,
+    "rating": 8.5,
+    "posterUrl": "https://image-fworker.momocdn.net/momo-external/4a982e1fc6ae9c40f1e2b361877e1c9aa3f5b49480f5329ff5e5a0c21470d81e?size=M",
+    "bannerUrl": "https://image.tmdb.org/t/p/w780/nAL3rbGC5DHDRWQE8sRqaqNGWCg.jpg",
+    "synopsis": "Sau cuộc chiến thành Troy, Odysseus – vua xứ Ithaca – bắt đầu hành trình trở về quê hương đầy gian nan. Anh phải đối mặt với Cyclops Polyphemus, các Siren, Circe, Calypso và vô số thử thách thần thoại khác trong khi vợ Penelope và con trai Telemachus đang cố gắng giữ vững vương quốc trước sự đe dọa của các suitor.",
+    "releaseDate": "17/07/2026",
+    "isNowShowing": true,
+    "isTopFeatured": true,
+    "topRank": 1,
+    "ageRating": "C16",
+    "director": "Christopher Nolan",
+    "trailerUrl": "https://www.youtube.com/watch?v=AyIZ9tiiN8I",
+    "cast": [
+      {
+        "name": "Matt Damon",
+        "role": "Odysseus",
+        "avatarUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Anne Hathaway",
+        "role": "Penelope",
+        "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Tom Holland",
+        "role": "Telemachus",
+        "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Zendaya",
+        "role": "Athena",
+        "avatarUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Charlize Theron",
+        "role": "Calypso",
+        "avatarUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300&auto=format&fit=crop"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Người Nhện: Khởi Đầu Mới",
+    "genre": "Hành Động",
+    "durationMinutes": 145,
+    "rating": 9.5,
+    "posterUrl": "https://pbs.twimg.com/media/HISB3PEXoAEclLv.jpg",
+    "bannerUrl": "https://pbs.twimg.com/media/HLBIJb6WMAAL_Em.jpg",
+    "synopsis": "Bốn năm sau sự kiện No Way Home, Peter Parker sống một mình trong thế giới không còn ai nhớ đến anh. Anh trở thành Người Nhện toàn thời gian, nhưng áp lực ngày càng lớn khiến cơ thể anh thay đổi nguy hiểm, đồng thời một mối đe dọa mới đầy quyền năng xuất hiện tại New York.",
+    "releaseDate": "31/07/2026",
+    "isNowShowing": true,
+    "isTopFeatured": true,
+    "topRank": 2,
+    "ageRating": "C13",
+    "director": "Destin Daniel Cretton",
+    "trailerUrl": null,
+    "cast": [
+      {
+        "name": "Tom Holland",
+        "role": "Peter Parker / Spider-Man",
+        "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Zendaya",
+        "role": "MJ",
+        "avatarUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Jon Bernthal",
+        "role": "Frank Castle / Punisher",
+        "avatarUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Sadie Sink",
+        "role": "Jean Grey",
+        "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Mark Ruffalo",
+        "role": "Bruce Banner / Hulk",
+        "avatarUrl": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=300&auto=format&fit=crop"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Minions & Quái Vật",
+    "genre": "Hoạt Hình",
+    "durationMinutes": 90,
+    "rating": 9.2,
+    "posterUrl": "https://pbs.twimg.com/media/HHubq3easAASv-D.jpg",
+    "bannerUrl": "https://pbs.twimg.com/media/HHue-3iaEAAP7-Q.jpg",
+    "synopsis": "Đây là câu chuyện có thật, đầy náo nhiệt và điên rồ về cách các Minion chinh phục Hollywood, trở thành ngôi sao điện ảnh rồi phải đối đầu với những con quái vật đang gây rối loạn toàn bộ ngành công nghiệp giải trí.",
+    "releaseDate": "01/07/2026",
+    "isNowShowing": true,
+    "isTopFeatured": true,
+    "topRank": 3,
+    "ageRating": "P",
+    "director": "Pierre Coffin",
+    "trailerUrl": null,
+    "cast": [
+      {
+        "name": "Pierre Coffin",
+        "role": "The Minions (voice)",
+        "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Trey Parker",
+        "role": "Goomi (voice)",
+        "avatarUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Allison Janney",
+        "role": "Olivia (voice)",
+        "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Christoph Waltz",
+        "role": "Max (voice)",
+        "avatarUrl": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=300&auto=format&fit=crop"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Hành Trình Của Moana",
+    "genre": "Gia Đình",
+    "durationMinutes": 116,
+    "rating": 8.8,
+    "posterUrl": "https://pbs.twimg.com/media/G5-XqMUXwAAuq5X.jpg",
+    "bannerUrl": "https://pbs.twimg.com/media/HKdu746XMAA1BLg.jpg",
+    "synopsis": "Nữ anh hùng biển cả quay trở lại. Moana từ Disney sẽ khơi dậy một làn sóng mới, mang theo sự dũng cảm, lòng vị tha và âm nhạc hòa chung một nhịp chảy, tiếp tục hành trình khám phá đại dương và bảo vệ quê hương.",
+    "releaseDate": "10/07/2026",
+    "isNowShowing": true,
+    "isTopFeatured": false,
+    "topRank": null,
+    "ageRating": "P",
+    "director": "Thomas Kail",
+    "trailerUrl": null,
+    "cast": [
+      {
+        "name": "Catherine Lagaʻaia",
+        "role": "Moana",
+        "avatarUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Dwayne Johnson",
+        "role": "Maui",
+        "avatarUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Rena Owen",
+        "role": "Gramma Tala",
+        "avatarUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "John Tui",
+        "role": "Chief Tui",
+        "avatarUrl": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=300&auto=format&fit=crop"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Toy Story 5",
+    "genre": "Hoạt Hình",
+    "durationMinutes": 102,
+    "rating": 9.2,
+    "posterUrl": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800&auto=format&fit=crop",
+    "bannerUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1200&auto=format&fit=crop",
+    "synopsis": "Woody, Buzz và những người bạn đồ chơi tiếp tục cuộc phiêu lưu mới đầy cảm xúc và hài hước, đối mặt với những thay đổi lớn trong thế giới của trẻ em hiện đại và ý nghĩa thực sự của tình bạn.",
+    "releaseDate": "19/06/2026",
+    "isNowShowing": true,
+    "isTopFeatured": false,
+    "topRank": null,
+    "ageRating": "P",
+    "director": "Andrew Stanton",
+    "trailerUrl": null,
+    "cast": [
+      {
+        "name": "Tom Hanks",
+        "role": "Woody (voice)",
+        "avatarUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Tim Allen",
+        "role": "Buzz Lightyear (voice)",
+        "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Annie Potts",
+        "role": "Bo Peep (voice)",
+        "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Joan Cusack",
+        "role": "Jessie (voice)",
+        "avatarUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=300&auto=format&fit=crop"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Thám Tử Lừng Danh Conan: Thiên Thần Sa Ngã Trên Xa Lộ",
+    "genre": "Hoạt Hình",
+    "durationMinutes": 109,
+    "rating": 9.3,
+    "posterUrl": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=800&auto=format&fit=crop",
+    "bannerUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1200&auto=format&fit=crop",
+    "synopsis": "Conan và nhóm thám tử nhí tiếp tục cuộc điều tra đầy kịch tính liên quan đến một vụ án bí ẩn trên xa lộ, kết hợp hành động, suy luận logic và những tình tiết bất ngờ đặc trưng của series.",
+    "releaseDate": "24/07/2026",
+    "isNowShowing": true,
+    "isTopFeatured": false,
+    "topRank": null,
+    "ageRating": "C13",
+    "director": "Chika Nagaoka",
+    "trailerUrl": null,
+    "cast": [
+      {
+        "name": "Minami Takayama",
+        "role": "Conan Edogawa (voice)",
+        "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Wakana Yamazaki",
+        "role": "Ran Mouri (voice)",
+        "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Rikiya Koyama",
+        "role": "Kogoro Mouri (voice)",
+        "avatarUrl": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=300&auto=format&fit=crop"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Sợi Chỉ Đỏ",
+    "genre": "Kinh Dị",
+    "durationMinutes": 99,
+    "rating": 0.0,
+    "posterUrl": "https://image-fworker.momocdn.net/momo-external/86709cf43ca55d920481decf2acf6da5756929ef5de10cff3a23a23d1d8f448b?size=M",
+    "bannerUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1200&auto=format&fit=crop",
+    "synopsis": "Một kẻ cuồng tín sau cơn đau đầu dữ dội phát hiện ra mình có một con mắt dọc trên trán. Những vụ sát nhân hàng loạt. Những hồn ma bóng quỷ lẩn khuất trong đời sống. Những nỗi sợ rình rập từ ám ảnh quá khứ. Sợi Chỉ Đỏ là gì, và sẽ kết nối tất cả như thế nào?",
+    "releaseDate": "14/08/2026",
+    "isNowShowing": false,
+    "isTopFeatured": false,
+    "topRank": null,
+    "ageRating": "C18",
+    "director": "Hàm Trần",
+    "trailerUrl": null,
+    "cast": [
+      {
+        "name": "Đoàn Minh Anh",
+        "role": "Nhân vật chính",
+        "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Quang Tuấn",
+        "role": "Nhân vật chính",
+        "avatarUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Trần Nghĩa",
+        "role": "Nhân vật phụ",
+        "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Nghỉ hè sợ nghỉ hưu",
+    "genre": "Hài Hước",
+    "durationMinutes": 105,
+    "rating": 0.0,
+    "posterUrl": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=800&auto=format&fit=crop",
+    "bannerUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1200&auto=format&fit=crop",
+    "synopsis": "Trí Bình (Cody Nam Võ) – chàng trai Gen Z – trở về quê nghỉ hè cùng ông nội là ông Thời (NSƯT Cao Minh), một cựu chiến binh. Khoảng cách thế hệ, ký ức chiến tranh và hành trình tìm hiểu quá khứ của ông tạo nên những tình huống vừa hài hước vừa xúc động.",
+    "releaseDate": "21/08/2026",
+    "isNowShowing": false,
+    "isTopFeatured": false,
+    "topRank": null,
+    "ageRating": "C13",
+    "director": "Huỳnh Lập",
+    "trailerUrl": "https://www.youtube.com/watch?v=Yg2CKr3WpQk",
+    "cast": [
+      {
+        "name": "Cody Nam Võ",
+        "role": "Trí Bình",
+        "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Cao Minh",
+        "role": "Ông Thời",
+        "avatarUrl": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Huỳnh Lập",
+        "role": "Vai phụ",
+        "avatarUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "PAW Patrol: Phim Khủng Long",
+    "genre": "Hoạt Hình",
+    "durationMinutes": 88,
+    "rating": 0.0,
+    "posterUrl": "https://images.unsplash.com/photo-1535905557558-afc4877a26fc?q=80&w=800&auto=format&fit=crop",
+    "bannerUrl": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=1200&auto=format&fit=crop",
+    "synopsis": "Đội chó cứu hộ PAW Patrol đối mặt với cuộc phiêu lưu mới liên quan đến khủng long trong phần phim điện ảnh mới nhất của series nổi tiếng.",
+    "releaseDate": "14/08/2026",
+    "isNowShowing": false,
+    "isTopFeatured": false,
+    "topRank": null,
+    "ageRating": "P",
+    "director": "Chưa công bố chi tiết",
+    "trailerUrl": null,
+    "cast": [
+      {
+        "name": "Voice cast (updating)",
+        "role": "PAW Patrol characters",
+        "avatarUrl": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=300&auto=format&fit=crop"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Ngày Tàn Của Phố Oak",
+    "genre": "Hành Động",
+    "durationMinutes": 115,
+    "rating": 0.0,
+    "posterUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=800&auto=format&fit=crop",
+    "bannerUrl": "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1200&auto=format&fit=crop",
+    "synopsis": "Một sự kiện vũ trụ bí ẩn đưa cả khu phố Oak Street đến một nơi kỳ lạ, nơi các sinh vật tiền sử vẫn còn tồn tại. Cư dân phải đấu tranh để sống sót.",
+    "releaseDate": "14/08/2026",
+    "isNowShowing": false,
+    "isTopFeatured": false,
+    "topRank": null,
+    "ageRating": "C13",
+    "director": "David Robert Mitchell",
+    "trailerUrl": null,
+    "cast": [
+      {
+        "name": "Anne Hathaway",
+        "role": "Nhân vật chính",
+        "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Ewan McGregor",
+        "role": "Nhân vật chính",
+        "avatarUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Shin Cậu Bé Bút Chì: Kỳ Kỳ Quái Quái!",
+    "genre": "Hoạt Hình",
+    "durationMinutes": 95,
+    "rating": 0.0,
+    "posterUrl": "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=800&auto=format&fit=crop",
+    "bannerUrl": "https://images.unsplash.com/photo-1563089145-599997674d42?q=80&w=1200&auto=format&fit=crop",
+    "synopsis": "Shin-chan và bạn bè trải qua kỳ nghỉ hè đầy những cuộc gặp gỡ với yêu quái và những tình huống hài hước bất ngờ.",
+    "releaseDate": "21/08/2026",
+    "isNowShowing": false,
+    "isTopFeatured": false,
+    "topRank": null,
+    "ageRating": "P",
+    "director": "Chưa công bố chi tiết",
+    "trailerUrl": "https://www.youtube.com/watch?v=jBFzXQQ4aR4",
+    "cast": [
+      {
+        "name": "Voice cast Shin-chan series",
+        "role": "Shin-chan & friends",
+        "avatarUrl": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=300&auto=format&fit=crop"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "ÁM (Chuỗi phim ngắn linh dị)",
+    "genre": "Kinh Dị",
+    "durationMinutes": 85,
+    "rating": 0.0,
+    "posterUrl": "https://images.unsplash.com/photo-1509281373149-e957c6296406?q=80&w=800&auto=format&fit=crop",
+    "bannerUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1200&auto=format&fit=crop",
+    "synopsis": "Chuỗi phim ngắn kinh dị do nhiều đạo diễn Việt thực hiện, tập trung vào nỗi sợ ngột ngạt và sự ám ảnh thuần túy.",
+    "releaseDate": "07/08/2026",
+    "isNowShowing": false,
+    "isTopFeatured": false,
+    "topRank": null,
+    "ageRating": "C16",
+    "director": "Đỗ Quốc Trung, Nguyễn Hữu Quốc Tuấn, Phan Hỷ, Châu Trần",
+    "trailerUrl": "https://www.youtube.com/watch?v=ut0ZsgMhJ5Q",
+    "cast": [
+      {
+        "name": "Lê Công Hoàng",
+        "role": "Nhân vật chính",
+        "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop"
+      },
+      {
+        "name": "Mai Cát Vi",
+        "role": "Nhân vật chính",
+        "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=300&auto=format&fit=crop"
+      }
+    ]
+  }
+]

@@ -120,7 +120,7 @@ class _ResourceSetToggleScreenState extends State<ResourceSetToggleScreen> {
                       Padding(
                         padding: const EdgeInsets.all(20.0),
                         child: Column(
-                          crossAxisAlignment: CrossAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
                               activeSet['title'],

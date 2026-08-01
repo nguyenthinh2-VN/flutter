@@ -111,7 +111,7 @@ class _OnlineJsonFetcherScreenState extends State<OnlineJsonFetcherScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(14.0),
                   child: Column(
-                    crossAxisAlignment: CrossAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
                         children: [

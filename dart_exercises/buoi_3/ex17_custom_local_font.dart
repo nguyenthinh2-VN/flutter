@@ -42,7 +42,7 @@ class CustomLocalFontScreen extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.all(20.0),
         child: Column(
-          crossAxisAlignment: CrossAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Card(
               color: Colors.deepPurple.shade50,
@@ -50,7 +50,7 @@ class CustomLocalFontScreen extends StatelessWidget {
               child: const Padding(
                 padding: EdgeInsets.all(16.0),
                 child: Column(
-                  crossAxisAlignment: CrossAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       'Kiểu Chữ Toàn Ứng Dụng (App-wide Font)',

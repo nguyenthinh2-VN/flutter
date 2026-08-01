@@ -4,28 +4,29 @@ import 'package:google_fonts/google_fonts.dart';
 class AppTheme {
   AppTheme._();
 
-  // Colors - Dark Cinema Aesthetic
-  static const Color background = Color(0xFF0D0D0D);
-  static const Color surface = Color(0xFF161622);
-  static const Color surfaceCard = Color(0xFF1E1E2D);
-  static const Color primary = Color(0xFFE50914); // Cinema Red
-  static const Color primaryDark = Color(0xFFB20710);
-  static const Color accent = Color(0xFFF5C518); // IMDb Gold
+  // Colors - Modern Dark Cyber-Cinema Aesthetic
+  static const Color background = Color(0xFF0C0D14);
+  static const Color surface = Color(0xFF141625);
+  static const Color surfaceCard = Color(0xFF1C1E32);
+  static const Color primary = Color(0xFF8B5CF6); // Electric Violet
+  static const Color primaryDark = Color(0xFF6D28D9);
+  static const Color secondary = Color(0xFFF43F5E); // Glowing Neon Rose
+  static const Color accent = Color(0xFFF59E0B); // Amber Gold
   static const Color textPrimary = Color(0xFFFFFFFF);
-  static const Color textSecondary = Color(0xFF9E9EA9);
-  static const Color textMuted = Color(0xFF686875);
-  static const Color error = Color(0xFFFF4D4D);
-  static const Color success = Color(0xFF2ECC71);
+  static const Color textSecondary = Color(0xFFA0A3BD);
+  static const Color textMuted = Color(0xFF656986);
+  static const Color error = Color(0xFFEF4444);
+  static const Color success = Color(0xFF10B981);
 
-  // Gradients
+  // Premium Cinema Gradients
   static const LinearGradient primaryGradient = LinearGradient(
-    colors: [primary, primaryDark],
+    colors: [Color(0xFF8B5CF6), Color(0xFFE11D48)], // Electric Violet -> Crimson Rose
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient backgroundGradient = LinearGradient(
-    colors: [Color(0xFF0D0D0D), Color(0xFF181824), Color(0xFF0D0D0D)],
+    colors: [Color(0xFF0C0D14), Color(0xFF141625), Color(0xFF0C0D14)],
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
   );

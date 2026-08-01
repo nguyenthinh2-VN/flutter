@@ -101,7 +101,7 @@ class LocalJsonReaderScreen extends StatelessWidget {
                     ),
                   ),
                   subtitle: Column(
-                    crossAxisAlignment: CrossAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const SizedBox(height: 4),
                       Row(

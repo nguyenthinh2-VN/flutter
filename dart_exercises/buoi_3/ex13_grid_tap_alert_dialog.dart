@@ -58,7 +58,7 @@ class GridTapAlertDialogScreen extends StatelessWidget {
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('📌 Chỉ mục (Index): $index'),
             const SizedBox(height: 6),

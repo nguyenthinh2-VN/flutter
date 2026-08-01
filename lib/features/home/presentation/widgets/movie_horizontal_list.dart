@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../domain/models/movie.dart';
+import '../movie_list_screen.dart';
 import 'movie_card.dart';
 
 class MovieHorizontalList extends StatelessWidget {
@@ -36,10 +37,12 @@ class MovieHorizontalList extends StatelessWidget {
               ),
               GestureDetector(
                 onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Xem tất cả danh sách: $title'),
-                      duration: const Duration(seconds: 1),
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => MovieListScreen(
+                        initialNowShowingOnly: !isComingSoon,
+                      ),
                     ),
                   );
                 },
