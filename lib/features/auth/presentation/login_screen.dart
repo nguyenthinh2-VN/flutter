@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../home/presentation/home_screen.dart';
+import 'providers/auth_providers.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/cinema_button.dart';
@@ -9,14 +11,14 @@ import '../../../core/widgets/cinema_text_field.dart';
 import '../../../core/widgets/gradient_background.dart';
 import 'register_screen.dart';
 
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
+  ConsumerState<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen>
+class _LoginScreenState extends ConsumerState<LoginScreen>
     with SingleTickerProviderStateMixin {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
@@ -75,6 +77,13 @@ class _LoginScreenState extends State<LoginScreen>
 
     if (!mounted) return;
     setState(() => _isLoading = false);
+
+    // Cập nhật tên hiển thị từ Email (lấy phần trước dấu @)
+    final email = _emailController.text.trim();
+    final displayName = email.split('@').first;
+    ref.read(userDisplayNameProvider.notifier).updateName(
+          displayName[0].toUpperCase() + displayName.substring(1),
+        );
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
