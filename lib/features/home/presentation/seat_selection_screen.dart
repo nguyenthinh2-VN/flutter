@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/cinema_button.dart';
 import '../domain/models/movie.dart';
+import 'package:flutter_lt_android/features/home/presentation/booking_summary_screen.dart';
 
 enum SeatType { standard, vip, sweetbox }
 enum SeatStatus { available, selected, occupied }
@@ -321,12 +322,27 @@ class _SeatSelectionScreenState extends State<SeatSelectionScreen> {
                         onPressed: _selectedSeatIds.isEmpty
                             ? null
                             : () {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      'Đã chọn ghế: $_selectedSeatsFormatted. Tổng tiền: ${_formatCurrency(_totalPrice)}',
+                                // Lấy danh sách SeatData đã chọn
+                                List<SeatData> selectedSeats = [];
+                                for (var row in _seatGrid) {
+                                  for (var seat in row) {
+                                    if (_selectedSeatIds.contains(seat.id)) {
+                                      selectedSeats.add(seat);
+                                    }
+                                  }
+                                }
+
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => BookingSummaryScreen(
+                                      movie: widget.movie,
+                                      date: widget.date,
+                                      cinemaName: widget.cinemaName,
+                                      showtime: widget.showtime,
+                                      formatType: widget.formatType,
+                                      selectedSeats: selectedSeats,
                                     ),
-                                    backgroundColor: AppTheme.primary,
                                   ),
                                 );
                               },
