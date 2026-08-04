@@ -1,16 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../core/theme/app_theme.dart';
-import '../../../core/widgets/cinema_button.dart';
-import '../../../core/widgets/gradient_background.dart';
-import 'providers/booking_provider.dart';
-import 'seat_selection_screen.dart';
+import 'package:flutter_lt_android/core/theme/app_theme.dart';
+import 'package:flutter_lt_android/core/widgets/cinema_button.dart';
+import 'package:flutter_lt_android/core/widgets/gradient_background.dart';
+import 'package:flutter_lt_android/features/home/presentation/providers/booking_provider.dart';
+import 'package:flutter_lt_android/features/home/presentation/seat_selection_screen.dart';
+import 'package:flutter_lt_android/features/home/presentation/ticket_success_screen.dart';
+import 'package:flutter_lt_android/features/home/domain/models/movie.dart';
 
 class PaymentScreen extends ConsumerStatefulWidget {
   final List<SeatData> selectedSeats;
+  final Movie movie;
+  final String date;
+  final String showtime;
+  final String cinemaName;
 
-  const PaymentScreen({super.key, required this.selectedSeats});
+  const PaymentScreen({
+    super.key,
+    required this.selectedSeats,
+    required this.movie,
+    required this.date,
+    required this.showtime,
+    required this.cinemaName,
+  });
 
   @override
   ConsumerState<PaymentScreen> createState() => _PaymentScreenState();
@@ -19,7 +32,7 @@ class PaymentScreen extends ConsumerStatefulWidget {
 class _PaymentScreenState extends ConsumerState<PaymentScreen> {
   bool _isProcessing = false;
 
-  void _handlePayment() async {
+  void _handlePayment(int finalPrice) async {
     setState(() => _isProcessing = true);
     
     // Giả lập xử lý thanh toán 2 giây
@@ -28,9 +41,19 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
     if (!mounted) return;
     setState(() => _isProcessing = false);
 
-    // Ở đây bạn sẽ chuyển sang màn hình Phát hành vé + QR
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Thanh toán thành công! Đang tạo vé...')),
+    // Chuyển sang màn hình Phát hành vé + QR
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(
+        builder: (context) => TicketSuccessScreen(
+          movie: widget.movie,
+          date: widget.date,
+          showtime: widget.showtime,
+          cinemaName: widget.cinemaName,
+          selectedSeats: widget.selectedSeats,
+          totalPrice: finalPrice,
+        ),
+      ),
+      (route) => route.isFirst,
     );
   }
 
@@ -135,7 +158,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                 CinemaButton(
                   text: 'XÁC NHẬN THANH TOÁN',
                   isLoading: _isProcessing,
-                  onPressed: _handlePayment,
+                  onPressed: () => _handlePayment(bookingState.finalPrice),
                 ),
                 const SizedBox(height: 20),
               ],

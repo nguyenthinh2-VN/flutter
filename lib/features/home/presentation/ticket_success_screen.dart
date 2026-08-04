@@ -9,6 +9,7 @@ class TicketSuccessScreen extends StatelessWidget {
   final Movie movie;
   final String date;
   final String showtime;
+  final String cinemaName;
   final List<SeatData> selectedSeats;
   final int totalPrice;
 
@@ -17,6 +18,7 @@ class TicketSuccessScreen extends StatelessWidget {
     required this.movie,
     required this.date,
     required this.showtime,
+    required this.cinemaName,
     required this.selectedSeats,
     required this.totalPrice,
   });
@@ -96,9 +98,9 @@ class TicketSuccessScreen extends StatelessWidget {
                                   ),
                                 ),
                                 const SizedBox(height: 4),
-                                const Text(
-                                  'CineTicket Premium',
-                                  style: TextStyle(color: AppTheme.primary, fontSize: 12),
+                                Text(
+                                  cinemaName,
+                                  style: const TextStyle(color: AppTheme.primary, fontSize: 13, fontWeight: FontWeight.w600),
                                 ),
                               ],
                             ),
