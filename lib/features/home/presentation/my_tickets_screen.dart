@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../../core/theme/app_theme.dart';
 import 'providers/ticket_provider.dart';
+import 'ticket_detail_screen.dart';
+import '../domain/models/ticket.dart';
 
 class MyTicketsScreen extends ConsumerWidget {
   const MyTicketsScreen({super.key});
@@ -28,7 +30,17 @@ class MyTicketsScreen extends ConsumerWidget {
               itemCount: tickets.length,
               itemBuilder: (context, index) {
                 final ticket = tickets[index];
-                return _buildTicketItem(ticket);
+                return GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => TicketDetailScreen(ticket: ticket),
+                      ),
+                    );
+                  },
+                  child: _buildTicketItem(ticket),
+                );
               },
             ),
     );
