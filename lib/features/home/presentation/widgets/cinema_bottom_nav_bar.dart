@@ -44,8 +44,12 @@ class CinemaBottomNavBar extends ConsumerWidget {
 
           return InkWell(
             onTap: () {
+              // Cập nhật index để chuyển màn hình
               ref.read(currentNavIndexProvider.notifier).state = index;
-              if (index > 1) {
+              
+              // Chỉ hiện thông báo cho "Rạp chiếu" (2) và "Cá nhân" (3)
+              if (index == 2 || index == 3) {
+                ScaffoldMessenger.of(context).clearSnackBars(); // Xóa thông báo cũ nếu có
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text('Chức năng "${item.label}" sẽ ra mắt ở các phase sau!'),
