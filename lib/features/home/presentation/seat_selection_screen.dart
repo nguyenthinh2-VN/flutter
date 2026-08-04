@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/cinema_button.dart';
 import '../domain/models/movie.dart';
-import 'package:flutter_lt_android/features/home/presentation/booking_summary_screen.dart';
+import 'package:flutter_lt_android/features/home/presentation/combo_selection_screen.dart';
 
 enum SeatType { standard, vip, sweetbox }
 enum SeatStatus { available, selected, occupied }
@@ -335,7 +335,7 @@ class _SeatSelectionScreenState extends State<SeatSelectionScreen> {
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (context) => BookingSummaryScreen(
+                                    builder: (context) => ComboSelectionScreen(
                                       movie: widget.movie,
                                       date: widget.date,
                                       cinemaName: widget.cinemaName,
