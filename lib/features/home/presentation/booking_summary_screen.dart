@@ -104,6 +104,7 @@ class BookingSummaryScreen extends ConsumerWidget {
             // Voucher Selector (Chỉ gửi event, không xử lý logic)
             VoucherSelector(
               isApplied: bookingState.voucherCode != null,
+              errorText: bookingState.voucherError,
               onApply: (code) => bookingNotifier.applyVoucher(code),
             ),
 

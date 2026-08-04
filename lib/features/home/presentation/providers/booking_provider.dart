@@ -22,12 +22,25 @@ class ComboData {
   });
 }
 
+class VoucherData {
+  final String code;
+  final String title;
+  final double discountAmount;
+
+  VoucherData({
+    required this.code,
+    required this.title,
+    required this.discountAmount,
+  });
+}
+
 class BookingState {
   final List<SeatData> selectedSeats;
   final Map<String, int> selectedCombos; // ComboID -> Quantity
   final List<ComboData> availableCombos;
   final double discountAmount;
   final String? voucherCode;
+  final String? voucherError;
   final int secondsLeft;
   final bool isExpired;
 
@@ -37,6 +50,7 @@ class BookingState {
     this.availableCombos = const [],
     this.discountAmount = 0,
     this.voucherCode,
+    this.voucherError,
     this.secondsLeft = 300,
     this.isExpired = false,
   });
@@ -52,7 +66,7 @@ class BookingState {
     return total;
   }
 
-  int get finalPrice => (seatTotalPrice + comboTotalPrice - discountAmount).toInt();
+  int get finalPrice => (seatTotalPrice + comboTotalPrice - discountAmount).toInt().clamp(0, 9999999);
 
   String get timerText {
     final minutes = (secondsLeft / 60).floor().toString().padLeft(2, '0');
@@ -66,6 +80,7 @@ class BookingState {
     List<ComboData>? availableCombos,
     double? discountAmount,
     String? voucherCode,
+    String? voucherError,
     int? secondsLeft,
     bool? isExpired,
   }) {
@@ -75,6 +90,7 @@ class BookingState {
       availableCombos: availableCombos ?? this.availableCombos,
       discountAmount: discountAmount ?? this.discountAmount,
       voucherCode: voucherCode ?? this.voucherCode,
+      voucherError: voucherError, // Luôn cập nhật hoặc null nếu không truyền
       secondsLeft: secondsLeft ?? this.secondsLeft,
       isExpired: isExpired ?? this.isExpired,
     );
@@ -85,6 +101,12 @@ class BookingNotifier extends Notifier<BookingState> {
   final List<SeatData> _initialSeats;
   Timer? _timer;
 
+  final List<VoucherData> _validVouchers = [
+    VoucherData(code: 'WELCOME50', title: 'Giảm 50.000đ cho bạn mới', discountAmount: 50000),
+    VoucherData(code: 'MOVIE20', title: 'Ưu đãi phim hè giảm 20.000đ', discountAmount: 20000),
+    VoucherData(code: 'FREEPOP', title: 'Tặng 1 Combo Solo (85.000đ)', discountAmount: 85000),
+  ];
+
   BookingNotifier(this._initialSeats);
 
   @override
@@ -92,7 +114,6 @@ class BookingNotifier extends Notifier<BookingState> {
     _startTimer();
     ref.onDispose(() => _timer?.cancel());
     
-    // Khởi tạo danh sách combo mẫu
     final mockCombos = [
       ComboData(
         id: 'c1',
@@ -153,8 +174,21 @@ class BookingNotifier extends Notifier<BookingState> {
   }
 
   void applyVoucher(String code) {
-    if (code.toUpperCase() == 'CINETICKET50') {
-      state = state.copyWith(discountAmount: 50000, voucherCode: code);
+    final cleanCode = code.trim().toUpperCase();
+    if (cleanCode.isEmpty) {
+      state = state.copyWith(voucherError: 'Vui lòng nhập mã');
+      return;
+    }
+
+    try {
+      final voucher = _validVouchers.firstWhere((v) => v.code == cleanCode);
+      state = state.copyWith(
+        discountAmount: voucher.discountAmount,
+        voucherCode: cleanCode,
+        voucherError: null,
+      );
+    } catch (e) {
+      state = state.copyWith(voucherError: 'Mã giảm giá không hợp lệ');
     }
   }
 }
