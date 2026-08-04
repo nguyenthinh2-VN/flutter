@@ -8,9 +8,36 @@ import 'widgets/genre_chip_list.dart';
 import 'widgets/home_header.dart';
 import 'widgets/movie_horizontal_list.dart';
 import 'widgets/top_movie_carousel.dart';
+import 'my_tickets_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final currentIndex = ref.watch(currentNavIndexProvider);
+
+    return Scaffold(
+      backgroundColor: AppTheme.background,
+      body: _buildBody(currentIndex),
+      bottomNavigationBar: const CinemaBottomNavBar(),
+    );
+  }
+
+  Widget _buildBody(int index) {
+    switch (index) {
+      case 0:
+        return const _HomeContent();
+      case 1:
+        return const MyTicketsScreen();
+      default:
+        return const _HomeContent();
+    }
+  }
+}
+
+class _HomeContent extends ConsumerWidget {
+  const _HomeContent();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -18,52 +45,48 @@ class HomeScreen extends ConsumerWidget {
     final nowShowingMovies = ref.watch(nowShowingMoviesProvider);
     final comingSoonMovies = ref.watch(comingSoonMoviesProvider);
 
-    return Scaffold(
-      backgroundColor: AppTheme.background,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 6),
-              // Header App Bar
-              const HomeHeader(),
+    return SafeArea(
+      child: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 6),
+            // Header App Bar
+            const HomeHeader(),
 
-              const SizedBox(height: 12),
+            const SizedBox(height: 12),
 
-              // Carousel Top Phim Nổi Bật (Featured Top Movies)
-              TopMovieCarousel(movies: topMovies),
+            // Carousel Top Phim Nổi Bật (Featured Top Movies)
+            TopMovieCarousel(movies: topMovies),
 
-              const SizedBox(height: 24),
+            const SizedBox(height: 24),
 
-              // Row Chip Thể Loại (Genre Selector)
-              const GenreChipList(),
+            // Row Chip Thể Loại (Genre Selector)
+            const GenreChipList(),
 
-              const SizedBox(height: 24),
+            const SizedBox(height: 24),
 
-              // Horizontal List - Đang Chiếu (Now Showing)
-              MovieHorizontalList(
-                title: '🔥 Đang Chiếu',
-                movies: nowShowingMovies,
-                isComingSoon: false,
-              ),
+            // Horizontal List - Đang Chiếu (Now Showing)
+            MovieHorizontalList(
+              title: '🔥 Đang Chiếu',
+              movies: nowShowingMovies,
+              isComingSoon: false,
+            ),
 
-              const SizedBox(height: 24),
+            const SizedBox(height: 24),
 
-              // Horizontal List - Sắp Chiếu (Coming Soon)
-              MovieHorizontalList(
-                title: '🍿 Sắp Chiếu',
-                movies: comingSoonMovies,
-                isComingSoon: true,
-              ),
+            // Horizontal List - Sắp Chiếu (Coming Soon)
+            MovieHorizontalList(
+              title: '🍿 Sắp Chiếu',
+              movies: comingSoonMovies,
+              isComingSoon: true,
+            ),
 
-              const SizedBox(height: 32),
-            ],
-          ),
+            const SizedBox(height: 32),
+          ],
         ),
       ),
-      bottomNavigationBar: const CinemaBottomNavBar(),
     );
   }
 }

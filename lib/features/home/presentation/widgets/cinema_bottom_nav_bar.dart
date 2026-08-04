@@ -45,7 +45,7 @@ class CinemaBottomNavBar extends ConsumerWidget {
           return InkWell(
             onTap: () {
               ref.read(currentNavIndexProvider.notifier).state = index;
-              if (index != 0) {
+              if (index > 1) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text('Chức năng "${item.label}" sẽ ra mắt ở các phase sau!'),

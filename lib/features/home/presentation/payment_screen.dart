@@ -7,6 +7,8 @@ import 'package:flutter_lt_android/core/widgets/gradient_background.dart';
 import 'package:flutter_lt_android/features/home/presentation/providers/booking_provider.dart';
 import 'package:flutter_lt_android/features/home/presentation/seat_selection_screen.dart';
 import 'package:flutter_lt_android/features/home/presentation/ticket_success_screen.dart';
+import 'package:flutter_lt_android/features/home/domain/models/ticket.dart';
+import 'package:flutter_lt_android/features/home/presentation/providers/ticket_provider.dart';
 import 'package:flutter_lt_android/features/home/domain/models/movie.dart';
 
 class PaymentScreen extends ConsumerStatefulWidget {
@@ -40,6 +42,19 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
     
     if (!mounted) return;
     setState(() => _isProcessing = false);
+
+    // Lưu vé vào danh sách Vé của tôi
+    final newTicket = Ticket(
+      id: 'CT-${DateTime.now().millisecondsSinceEpoch}',
+      movie: widget.movie,
+      date: widget.date,
+      showtime: widget.showtime,
+      cinemaName: widget.cinemaName,
+      selectedSeats: widget.selectedSeats,
+      totalPrice: finalPrice,
+      purchaseDate: DateTime.now(),
+    );
+    ref.read(myTicketsProvider.notifier).addTicket(newTicket);
 
     // Chuyển sang màn hình Phát hành vé + QR
     Navigator.of(context).pushAndRemoveUntil(
