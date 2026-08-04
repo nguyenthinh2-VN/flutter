@@ -11,8 +11,8 @@ dependencies:
     sdk: flutter
   cupertino_icons: ^1.0.8
   flutter_riverpod: ^3.4.2
-  google_fonts: ^8.2.0
-  sqflite: ^2.4.1
+  google_fonts: ^8.2.1
+  sqflite: ^2.4.3
   path: ^1.9.1
   http: ^1.2.0
   cached_network_image: ^3.3.1
