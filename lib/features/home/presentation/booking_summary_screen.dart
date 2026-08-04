@@ -6,6 +6,7 @@ import 'package:flutter_lt_android/features/home/domain/models/movie.dart';
 import 'package:flutter_lt_android/features/home/presentation/providers/booking_provider.dart';
 import 'package:flutter_lt_android/features/home/presentation/seat_selection_screen.dart';
 import 'package:flutter_lt_android/features/home/presentation/widgets/voucher_selector.dart';
+import 'package:flutter_lt_android/features/home/presentation/payment_screen.dart';
 
 class BookingSummaryScreen extends ConsumerWidget {
   final Movie movie;
@@ -37,9 +38,16 @@ class BookingSummaryScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Lắng nghe trạng thái từ Provider thay vì tự quản lý
+    // Lắng nghe trạng thái từ Provider
     final bookingState = ref.watch(bookingProvider(selectedSeats));
     final bookingNotifier = ref.read(bookingProvider(selectedSeats).notifier);
+
+    // Xử lý khi hết thời gian giữ ghế
+    if (bookingState.isExpired) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _showTimeoutDialog(context);
+      });
+    }
 
     return Scaffold(
       backgroundColor: AppTheme.background,
@@ -47,6 +55,32 @@ class BookingSummaryScreen extends ConsumerWidget {
         backgroundColor: Colors.transparent,
         title: const Text('Tóm tắt đơn hàng', style: TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
+        actions: [
+          // Hiển thị Timer trên thanh AppBar
+          Container(
+            margin: const EdgeInsets.only(right: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(
+              color: AppTheme.primary.withOpacity(0.15),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: AppTheme.primary.withOpacity(0.5)),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.timer_outlined, size: 14, color: AppTheme.primary),
+                const SizedBox(width: 4),
+                Text(
+                  bookingState.timerText,
+                  style: const TextStyle(
+                    color: AppTheme.primary,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -61,9 +95,7 @@ class BookingSummaryScreen extends ConsumerWidget {
             _PriceDetailsCard(
               cinemaName: cinemaName,
               selectedSeats: selectedSeats,
-              seatTotalPrice: bookingState.seatTotalPrice,
-              discountAmount: bookingState.discountAmount,
-              finalPrice: bookingState.finalPrice,
+              bookingState: bookingState,
               formatCurrency: _formatCurrency,
             ),
 
@@ -78,11 +110,48 @@ class BookingSummaryScreen extends ConsumerWidget {
             const SizedBox(height: 32),
 
             CinemaButton(
-              text: 'TIẾP TỤC CHỌN COMBO',
-              onPressed: () {},
+              text: 'THANH TOÁN NGAY',
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => PaymentScreen(
+                      selectedSeats: selectedSeats,
+                      movie: movie,
+                      date: date,
+                      showtime: showtime,
+                      cinemaName: cinemaName,
+                    ),
+                  ),
+                );
+              },
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  void _showTimeoutDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        backgroundColor: AppTheme.surfaceCard,
+        title: const Text('Hết thời gian giữ ghế', style: TextStyle(color: Colors.white)),
+        content: const Text(
+          'Thời gian giữ ghế của bạn đã hết. Vui lòng thực hiện lại việc chọn ghế.',
+          style: TextStyle(color: AppTheme.textSecondary),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop(); // Đóng dialog
+              Navigator.of(context).pop(); // Quay lại màn hình chọn ghế
+            },
+            child: const Text('QUAY LẠI', style: TextStyle(color: AppTheme.primary)),
+          ),
+        ],
       ),
     );
   }
@@ -125,22 +194,42 @@ class _MovieSummaryCard extends StatelessWidget {
       ),
     );
   }
+
+  void _showTimeoutDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        backgroundColor: AppTheme.surfaceCard,
+        title: const Text('Hết thời gian giữ ghế', style: TextStyle(color: Colors.white)),
+        content: const Text(
+          'Thời gian giữ ghế của bạn đã hết. Vui lòng thực hiện lại việc chọn ghế.',
+          style: TextStyle(color: AppTheme.textSecondary),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop(); // Đóng dialog
+              Navigator.of(context).pop(); // Quay lại màn hình chọn ghế
+            },
+            child: const Text('QUAY LẠI', style: TextStyle(color: AppTheme.primary)),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _PriceDetailsCard extends StatelessWidget {
   final String cinemaName;
   final List<SeatData> selectedSeats;
-  final int seatTotalPrice;
-  final double discountAmount;
-  final int finalPrice;
+  final BookingState bookingState;
   final String Function(int) formatCurrency;
 
   const _PriceDetailsCard({
     required this.cinemaName,
     required this.selectedSeats,
-    required this.seatTotalPrice,
-    required this.discountAmount,
-    required this.finalPrice,
+    required this.bookingState,
     required this.formatCurrency,
   });
 
@@ -157,10 +246,26 @@ class _PriceDetailsCard extends StatelessWidget {
           _buildRow('Rạp', cinemaName),
           _buildRow('Ghế', selectedSeats.map((s) => s.id).join(', ')),
           const Divider(color: Colors.white10),
-          _buildRow('Tiền vé', formatCurrency(seatTotalPrice)),
-          if (discountAmount > 0) _buildRow('Giảm giá', '- ${formatCurrency(discountAmount.toInt())}', isDiscount: true),
+          _buildRow('Tiền vé', formatCurrency(bookingState.seatTotalPrice)),
+          
+          // Hiển thị danh sách Combo nếu có chọn
+          if (bookingState.selectedCombos.isNotEmpty) ...[
+            const Divider(color: Colors.white10),
+            ...bookingState.selectedCombos.entries.map((entry) {
+              final combo = bookingState.availableCombos.firstWhere((c) => c.id == entry.key);
+              return _buildRow(
+                '${entry.value}x ${combo.name}',
+                formatCurrency(combo.price * entry.value),
+              );
+            }),
+          ],
+
+          if (bookingState.discountAmount > 0) ...[
+            const Divider(color: Colors.white10),
+            _buildRow('Giảm giá', '- ${formatCurrency(bookingState.discountAmount.toInt())}', isDiscount: true),
+          ],
           const Divider(color: Colors.white10),
-          _buildRow('Thành tiền', formatCurrency(finalPrice), isPrice: true),
+          _buildRow('Thành tiền', formatCurrency(bookingState.finalPrice), isPrice: true),
         ],
       ),
     );
@@ -178,6 +283,30 @@ class _PriceDetailsCard extends StatelessWidget {
             fontWeight: FontWeight.bold,
             fontSize: isPrice ? 18 : 14,
           )),
+        ],
+      ),
+    );
+  }
+
+  void _showTimeoutDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        backgroundColor: AppTheme.surfaceCard,
+        title: const Text('Hết thời gian giữ ghế', style: TextStyle(color: Colors.white)),
+        content: const Text(
+          'Thời gian giữ ghế của bạn đã hết. Vui lòng thực hiện lại việc chọn ghế.',
+          style: TextStyle(color: AppTheme.textSecondary),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop(); // Đóng dialog
+              Navigator.of(context).pop(); // Quay lại màn hình chọn ghế
+            },
+            child: const Text('QUAY LẠI', style: TextStyle(color: AppTheme.primary)),
+          ),
         ],
       ),
     );
