@@ -1,5 +1,5 @@
 import 'movie.dart';
-import '../seat_selection_screen.dart';
+import 'package:flutter_lt_android/features/home/presentation/seat_selection_screen.dart';
 
 class Ticket {
   final String id;
