@@ -178,16 +178,35 @@ class _MovieSummaryCard extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
-            child: Image.network(movie.posterUrl, width: 80, height: 110, fit: BoxFit.cover),
+            child: Image.network(
+              movie.posterUrl,
+              width: 80,
+              height: 110,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => Container(
+                width: 80,
+                height: 110,
+                color: Colors.white10,
+                child: const Icon(Icons.broken_image_outlined, color: AppTheme.textMuted),
+              ),
+            ),
           ),
           const SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(movie.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
+                Text(
+                  movie.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                ),
                 const SizedBox(height: 8),
-                Text('$formatType • $date • $showtime', style: const TextStyle(color: AppTheme.textSecondary, fontSize: 12)),
+                Text(
+                  '$formatType • $date • $showtime',
+                  style: const TextStyle(color: AppTheme.textSecondary, fontSize: 12),
+                ),
               ],
             ),
           ),
@@ -276,14 +295,22 @@ class _PriceDetailsCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(label, style: const TextStyle(color: AppTheme.textSecondary)),
-          Text(value, style: TextStyle(
-            color: isPrice ? AppTheme.primary : (isDiscount ? AppTheme.success : Colors.white),
-            fontWeight: FontWeight.bold,
-            fontSize: isPrice ? 18 : 14,
-          )),
+          const SizedBox(width: 16),
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.right,
+              style: TextStyle(
+                color: isPrice ? AppTheme.primary : (isDiscount ? AppTheme.success : Colors.white),
+                fontWeight: FontWeight.bold,
+                fontSize: isPrice ? 18 : 14,
+              ),
+            ),
+          ),
         ],
       ),
     );
